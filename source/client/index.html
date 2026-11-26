@@ -1,0 +1,55 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <!-- Local Noto Sans Tamil Font Support for Offline and Reliable Printing/PDF -->
+    <style id="local-fonts-style">
+      @font-face {
+        font-family: 'Noto Sans Tamil';
+        src: url('/fonts/NotoSansTamil-Regular.ttf') format('truetype');
+        font-weight: 400;
+        font-style: normal;
+        font-display: swap;
+      }
+      @font-face {
+        font-family: 'Noto Sans Tamil';
+        src: url('/fonts/NotoSansTamil-Bold.ttf') format('truetype');
+        font-weight: 700;
+        font-style: normal;
+        font-display: swap;
+      }
+      @font-face {
+        font-family: 'Noto Sans Tamil';
+        src: url('/fonts/NotoSansTamil-Bold.ttf') format('truetype');
+        font-weight: bold;
+        font-style: normal;
+        font-display: swap;
+      }
+    </style>
+    <!-- Preconnect to Google Fonts for faster loading -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    
+    <!-- Load Google Fonts synchronously to ensure they are available for html2canvas/printing -->
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Noto+Sans+Tamil:wght@400;500;600;700&display=swap" rel="stylesheet" crossorigin="anonymous">
+    
+    <!-- We also keep the inline fetch for html-to-image compatibility if used elsewhere, 
+         but the link tags above will solve the html2canvas missing font issue. -->
+    <style id="google-fonts-style"></style>
+    <script>
+      fetch('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Noto+Sans+Tamil:wght@400;500;600;700&display=swap')
+        .then(res => res.text())
+        .then(css => {
+          document.getElementById('google-fonts-style').textContent = css;
+        })
+        .catch(err => console.error('Failed to load fonts:', err));
+    </script>
+    <title>Billing App</title>
+  </head>
+  <body>
+    <div id="root"></div>
+    <script type="module" src="/src/main.tsx"></script>
+  </body>
+</html>

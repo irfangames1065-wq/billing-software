@@ -1,0 +1,90 @@
+{
+  "manifest_version": 3,
+  "name": "Patchopt E-Way Bill Assistant",
+  "version": "2.3.0",
+  "description": "Zero-manual-entry E-Way Bill automation for official Government portal (ewaybillgst.gov.in) and billing.patchopt.com.",
+  "permissions": [
+    "storage",
+    "tabs",
+    "scripting"
+  ],
+  "host_permissions": [
+    "*://ewaybillgst.gov.in/*",
+    "*://*.ewaybillgst.gov.in/*",
+    "*://*.nic.in/*",
+    "https://billing.patchopt.com/*",
+    "https://*.patchopt.com/*",
+    "http://localhost/*",
+    "https://localhost/*",
+    "http://127.0.0.1/*",
+    "https://127.0.0.1/*"
+  ],
+  "background": {
+    "service_worker": "background.js"
+  },
+  "content_scripts": [
+    {
+      "matches": [
+        "*://ewaybillgst.gov.in/*",
+        "*://*.ewaybillgst.gov.in/*",
+        "*://*.nic.in/*"
+      ],
+      "js": [
+        "portal-alert-hook.js"
+      ],
+      "world": "MAIN",
+      "all_frames": true,
+      "run_at": "document_start"
+    },
+    {
+      "matches": [
+        "*://ewaybillgst.gov.in/*",
+        "*://*.ewaybillgst.gov.in/*",
+        "*://*.nic.in/*"
+      ],
+      "js": [
+        "content.js"
+      ],
+      "css": [
+        "content.css"
+      ],
+      "all_frames": true,
+      "run_at": "document_end"
+    },
+    {
+      "matches": [
+        "https://billing.patchopt.com/*",
+        "https://*.patchopt.com/*",
+        "http://localhost/*",
+        "https://localhost/*",
+        "http://127.0.0.1/*",
+        "https://127.0.0.1/*"
+      ],
+      "js": [
+        "billing-page-marker.js"
+      ],
+      "world": "MAIN",
+      "all_frames": false,
+      "run_at": "document_start"
+    },
+    {
+      "matches": [
+        "https://billing.patchopt.com/*",
+        "https://*.patchopt.com/*",
+        "http://localhost/*",
+        "https://localhost/*",
+        "http://127.0.0.1/*",
+        "https://127.0.0.1/*"
+      ],
+      "js": [
+        "billing-bridge.js"
+      ],
+      "all_frames": false,
+      "run_at": "document_start"
+    }
+  ],
+  "action": {
+    "default_popup": "popup.html",
+    "default_title": "Patchopt E-Way Bill Assistant"
+  }
+}

@@ -1,0 +1,172 @@
+@import "tailwindcss";
+
+@theme {
+  --color-primary: #471CA8;
+  --color-secondary: #8B4AB2;
+  --color-accent-orange: #FF9F0A;
+  --color-accent-red: #F24B04;
+  --color-surface: #FFFFFF;
+  --color-bg: #F5F4FB;
+  --color-border: #E8E5F0;
+  
+  --color-text-primary: #1A1028;
+  --color-text-secondary: #6B5F80;
+  --color-text-muted: #A89EC0;
+  
+  --color-success: #16A34A;
+  --color-warning: #D97706;
+  --color-error: #DC2626;
+
+  --radius-sm: 6px;
+  --radius-md: 10px;
+  --radius-lg: 16px;
+  --radius-xl: 24px;
+
+  --shadow-multi: 0 1px 3px rgba(71,28,168,0.06), 0 4px 16px rgba(71,28,168,0.04);
+
+  --font-sans: "Inter", "Noto Sans Tamil", sans-serif;
+  --font-tamil: "Noto Sans Tamil", sans-serif;
+  --font-mono: Arial, Helvetica, "Inter", sans-serif;
+}
+
+/* Custom CSS variables for runtime theming if needed */
+:root {
+  --primary: #471CA8;
+  --secondary: #8B4AB2;
+  --accent-orange: #FF9F0A;
+  --accent-red: #F24B04;
+  --surface: #FFFFFF;
+  --bg: #F5F4FB;
+  --border: #E8E5F0;
+  --text-primary: #1A1028;
+  --text-secondary: #6B5F80;
+  --text-muted: #A89EC0;
+  --success: #16A34A;
+  --warning: #D97706;
+  --error: #DC2626;
+
+  --radius-sm: 6px;
+  --radius-md: 10px;
+  --radius-lg: 16px;
+  --radius-xl: 24px;
+}
+
+body {
+  background-color: var(--bg);
+  color: var(--text-primary);
+  font-family: var(--font-sans);
+}
+
+/* Hide number input spinners across all browsers */
+input[type="number"]::-webkit-inner-spin-button,
+input[type="number"]::-webkit-outer-spin-button {
+  -webkit-appearance: none;
+  margin: 0;
+}
+input[type="number"] {
+  -moz-appearance: textfield;
+  appearance: textfield;
+}
+
+/* Prevent iOS auto-zoom on input focus while allowing manual zooming */
+@media screen and (max-width: 768px) {
+  input, select, textarea {
+    font-size: 16px !important;
+  }
+}
+
+/* Hide elements tagged with this class when the virtual keyboard is open */
+body.keyboard-open .hide-on-keyboard {
+  display: none !important;
+}
+
+/* Auto-hide header and bottom nav on scroll */
+@media screen and (max-width: 1024px) {
+  body.scroll-down header {
+    transform: translateY(-100%);
+  }
+  
+  body.scroll-down .mobile-auto-hide-bottom {
+    transform: translateY(100%);
+  }
+}
+
+header, .mobile-auto-hide-bottom {
+  transition: transform 0.3s ease-in-out;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  * {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}
+
+@media print {
+  body {
+    background-color: white;
+    color: black;
+  }
+  
+  /* Hide all generic app UI by default in print mode */
+  header, nav, aside, [role="navigation"], .sidebar, .navbar, .page-header, button {
+    display: none !important;
+  }
+
+  /* Make dialog backdrop and dialogs transparent/full width */
+  [role="dialog"] {
+    position: static !important;
+    transform: none !important;
+    background: transparent !important;
+    box-shadow: none !important;
+    border: none !important;
+    width: 100% !important;
+    max-width: 100% !important;
+    height: auto !important;
+    padding: 0 !important;
+    margin: 0 !important;
+  }
+
+  /* Ensure the preview element takes over the page */
+  #invoice-preview-element, #dc-preview-element, #tax-preview-element, #purchase-tax-preview-element, #purchase-preview-element {
+    display: block !important;
+    width: 100% !important;
+    margin: 0 !important;
+    padding: 0 !important;
+    box-shadow: none !important;
+  }
+
+  /* Prevent awkward breaks inside items or summaries */
+  tr, .print-avoid-break, .break-inside-avoid {
+    break-inside: avoid !important;
+    page-break-inside: avoid !important;
+  }
+
+  /* Signature alignment in print */
+  .signature-block, [data-signature] {
+    margin-left: auto !important;
+    margin-right: 0 !important;
+    text-align: right !important;
+  }
+
+  img.signature-img, .signature-block img, [data-signature] img, img[alt="Signature"], img[alt*="Sign"] {
+    margin-left: auto !important;
+    margin-right: 0 !important;
+    display: block !important;
+  }
+
+  thead {
+    display: table-header-group;
+  }
+
+  tfoot {
+    display: table-footer-group;
+  }
+
+  @page {
+    size: A4 portrait;
+    margin: 10mm;
+  }
+}

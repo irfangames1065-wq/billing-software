@@ -1,0 +1,24 @@
+{
+  "name": "billing-patchopt-workspace",
+  "version": "2.1.0",
+  "private": true,
+  "type": "module",
+  "workspaces": [
+    "source/*",
+    "packages/*"
+  ],
+  "scripts": {
+    "start": "npm run start --workspace=server",
+    "build": "npm run build --workspaces --if-present",
+    "build:client": "npm run build --workspace=client",
+    "build:server": "npm run build --workspace=server",
+    "build:cpanel": "node deployment/scripts/build-cpanel.js",
+    "dev": "npm run dev --workspaces --if-present",
+    "dev:client": "npm run dev --workspace=client",
+    "dev:server": "npm run dev --workspace=server",
+    "test": "npx tsx --test tests/unit/*.test.ts tests/integration/*.test.ts tests/api/*.test.ts"
+  },
+  "devDependencies": {
+    "adm-zip": "^0.5.16"
+  }
+}

@@ -1,0 +1,165 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <meta charset="utf-8">
+  <title>Patchopt E-Way Bill Assistant</title>
+  <style>
+    body {
+      width: 320px;
+      margin: 0;
+      padding: 14px;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      font-size: 12px;
+      color: #1e293b;
+      background: #ffffff;
+    }
+    .header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 10px;
+      padding-bottom: 10px;
+      border-bottom: 1px solid #e2e8f0;
+    }
+    .header-left {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+    .header strong {
+      font-size: 13px;
+      color: #0f172a;
+    }
+    .ver {
+      font-size: 10px;
+      font-weight: 600;
+      color: #4f46e5;
+      background: #eef2ff;
+      padding: 2px 6px;
+      border-radius: 9999px;
+    }
+    .status-badge {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      padding: 6px 10px;
+      border-radius: 8px;
+      font-size: 11px;
+      font-weight: 600;
+      margin-bottom: 10px;
+      border: 1px solid #e2e8f0;
+      background: #f8fafc;
+      color: #475569;
+    }
+    .status-connected {
+      background: #ecfdf5;
+      border-color: #a7f3d0;
+      color: #047857;
+    }
+    .status-waiting {
+      background: #fffbeb;
+      border-color: #fde68a;
+      color: #92400e;
+    }
+    .status-error {
+      background: #fef2f2;
+      border-color: #fecaca;
+      color: #b91c1c;
+    }
+    .bill-box {
+      background: #f8fafc;
+      border: 1px solid #e2e8f0;
+      border-radius: 8px;
+      padding: 10px;
+      margin-bottom: 12px;
+      font-size: 11px;
+      line-height: 1.55;
+    }
+    .btn {
+      display: block;
+      width: 100%;
+      padding: 8px 10px;
+      border-radius: 6px;
+      font-size: 11.5px;
+      font-weight: 600;
+      text-align: center;
+      box-sizing: border-box;
+      cursor: pointer;
+      border: none;
+      margin-bottom: 8px;
+    }
+    .btn:disabled {
+      opacity: 0.45;
+      cursor: not-allowed;
+    }
+    .btn-autofill {
+      background: #7c3aed;
+      color: #ffffff;
+    }
+    .btn-autofill:hover:not(:disabled) {
+      background: #6d28d9;
+    }
+    .btn-primary {
+      background: #2563eb;
+      color: #ffffff;
+    }
+    .btn-primary:hover {
+      background: #1d4ed8;
+    }
+    .btn-secondary {
+      background: #f1f5f9;
+      color: #334155;
+      border: 1px solid #cbd5e1;
+    }
+    .feedback {
+      font-size: 11px;
+      margin-bottom: 8px;
+      padding: 6px 8px;
+      border-radius: 6px;
+      display: none;
+    }
+    .footer {
+      font-size: 10px;
+      color: #94a3b8;
+      text-align: center;
+      margin-top: 6px;
+    }
+  </style>
+</head>
+<body>
+  <div class="header">
+    <div class="header-left">
+      <span style="font-size: 16px;">⚡</span>
+      <strong>Patchopt E-Way Assistant</strong>
+    </div>
+    <span class="ver">v2.3.0</span>
+  </div>
+
+  <div class="status-badge" id="portal-status-badge">
+    <span id="portal-status-dot">●</span>
+    <span id="portal-status-text">Checking portal status...</span>
+  </div>
+
+  <div class="bill-box" id="bill-info">
+    Select Invoice in Billing Application...
+  </div>
+
+  <div class="feedback" id="popup-feedback"></div>
+
+  <button class="btn btn-autofill" id="autofill-btn" disabled>
+    Auto-Fill Invoice Details
+  </button>
+  <button class="btn btn-primary" id="open-portal-btn">
+    Open Official Portal
+  </button>
+  <button class="btn btn-secondary" id="clear-btn">
+    Clear Active Invoice
+  </button>
+
+  <div class="footer">
+    billing.patchopt.com • Official Portal Helper • MV3
+  </div>
+
+  <script src="popup.js"></script>
+</body>
+</html>

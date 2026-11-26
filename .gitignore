@@ -1,0 +1,73 @@
+# Dependencies & Package Managers
+node_modules/
+source/*/node_modules/
+packages/*/node_modules/
+.pnp
+.pnp.js
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+pnpm-debug.log*
+
+# Build Outputs & Staging Directories
+dist/
+dist-ssr/
+build/
+source/*/dist/
+packages/*/dist/
+deployment/production-build/
+deployment/staging/
+release/
+releases/
+
+# Environment Variables, Secrets & Install State
+.env
+.env.*
+!.env.example
+.installed
+*.pem
+*.key
+*.crt
+*.p12
+*.local
+
+# Databases, Customer Backups & Migration Dumps
+database/
+backups/
+*.sql
+*.sqlite
+*.sqlite3
+*.db
+scripts/forensics_and_migration/
+cpanel-deployment-backup-*/
+extracted-original/
+
+# Archives, Large Media & Distribution Zips
+*.zip
+*.bak
+*.tar
+*.gz
+*.rar
+*.7z
+*.mp4
+*.mov
+*.avi
+*.mkv
+*.traineddata
+downloads/
+public/downloads/
+source/client/public/downloads/
+
+# Customer Uploads & Temporary Files
+uploads-reference/
+public/uploads/
+storage/uploads/
+scratch/
+tmp/
+*.log
+
+# Editor & OS Metadata
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db

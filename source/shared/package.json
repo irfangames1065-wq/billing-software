@@ -1,0 +1,24 @@
+{
+  "name": "@billing-app/shared",
+  "version": "1.0.0",
+  "description": "Shared Zod schemas and types",
+  "main": "src/schema.ts",
+  "types": "src/schema.ts",
+  "scripts": {
+    "build": "echo \"Nothing to build\""
+  },
+  "keywords": [],
+  "author": "",
+  "license": "ISC",
+  "type": "module",
+  "dependencies": {
+    "drizzle-orm": "^0.45.2",
+    "drizzle-zod": "^0.8.3",
+    "zod": "^4.4.3"
+  },
+  "exports": {
+    ".": "./src/schema.ts",
+    "./src/schema": "./src/schema.ts",
+    "./*": "./*"
+  }
+}
