@@ -32,9 +32,14 @@ releases/
 *.local
 
 # Databases, Customer Backups & Migration Dumps
-database/
+database/*
+!database/schema/
+database/schema/*
+!database/schema/schema.sql
 backups/
 *.sql
+!source/server/src/db/migrations/0000_last_vivisector.sql
+!database/schema/schema.sql
 *.sqlite
 *.sqlite3
 *.db
@@ -54,6 +59,8 @@ extracted-original/
 *.avi
 *.mkv
 *.traineddata
+!public/eng.traineddata
+!source/client/public/eng.traineddata
 downloads/
 public/downloads/
 source/client/public/downloads/
